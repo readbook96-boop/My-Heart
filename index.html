@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyHeart</title>
+<style>
+  body { margin:0; padding:0; background:#fff0f0; overflow:hidden; font-family:sans-serif; }
+  .heart { position:absolute; width:20px; height:20px; background:red; transform:rotate(45deg); }
+  .heart:before,.heart:after { content:""; position:absolute; width:20px; height:20px; background:red; border-radius:50%; }
+  .heart:before { top:-10px; left:0; }
+  .heart:after { left:10px; top:0; }
+</style>
+</head>
+<body>
+
+<!-- Nhạc nền -->
+<audio id="music" src="https://docs.google.com/uc?export=download&id=1fCxKqpYIv25FaqThlAbDv_VLXPbSvXjc" autoplay loop></audio>
+
+<!-- Nền tim rơi -->
+<script>
+const colors = ['#ff4d4d','#ff9999','#ff1a1a','#ff6666'];
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.background = colors[Math.floor(Math.random()*colors.length)];
+  heart.style.animation = 'fall ' + (3+Math.random()*3) + 's linear';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Animation
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fall {
+  0% {transform: rotate(45deg) translateY(0);}
+  100% {transform: rotate(45deg) translateY(800px);}
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
